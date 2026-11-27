@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bengkel Dunia Mobil — Aplikasi</title>
+  <meta name="description" content="Sistem Bengkel Dunia Mobil terintegrasi: pelanggan, kendaraan, reservasi, transaksi, keuangan, dan laporan." />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261114n" />
+</head>
+<body>
+  <div id="appRoot"></div>
+  <div id="modalRoot" class="modal-backdrop"></div>
+
+  <script src="assets/js/lib/jspdf.umd.min.js?v=2.5.1"></script>
+  <script src="assets/js/store.js?v=20261114n"></script>
+  <script src="assets/js/core.js?v=20261114n"></script>
+  <script src="assets/js/feat-dashboard.js?v=20261114n"></script>
+  <script src="assets/js/feat-crm.js?v=20261114n"></script>
+  <script src="assets/js/feat-reservations.js?v=20261114n"></script>
+  <script src="assets/js/feat-transactions.js?v=20261114n"></script>
+  <script src="assets/js/feat-finance.js?v=20261114n"></script>
+  <script src="assets/js/feat-admin.js?v=20261114n"></script>
+  <script src="assets/js/feat-spk.js?v=20261114n"></script>
+  <script>
+    Store.load();
+    App.init();
+  </script>
+</body>
+</html>

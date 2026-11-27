@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — Bengkel Dunia Mobil</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261114n" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6l-2.6 2.6-2.4-2.4 2-2.2z"/></svg>
+        </span>
+        <span>Bengkel Dunia Mobil<small>Workshop System</small></span>
+      </a>
+      <div>
+        <h2>Satu sistem untuk seluruh operasional bengkel Anda.</h2>
+        <p>Kelola pelanggan, kendaraan, reservasi, transaksi, keuangan, dan laporan dalam satu alur yang rapi.</p>
+        <div class="auth-points">
+          <div><span class="tick">✓</span><span>Akses sesuai peran: Owner, Admin, dan Customer.</span></div>
+          <div><span class="tick">✓</span><span>Reservasi online dengan pemeriksaan kapasitas jadwal.</span></div>
+          <div><span class="tick">✓</span><span>Invoice, pembayaran, dan pencatatan pemasukan otomatis.</span></div>
+          <div><span class="tick">✓</span><span>Laporan operasional dan keuangan siap diekspor.</span></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#9dbdab">© 2026 Bengkel Dunia Mobil · Prototipe sistem</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="brand" href="index.html" style="margin-bottom:26px">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6l-2.6 2.6-2.4-2.4 2-2.2z"/></svg>
+          </span>
+          <span>Bengkel Dunia Mobil<small>Workshop System</small></span>
+        </a>
+
+        <div id="authError" class="auth-error"></div>
+
+        <div class="tabs" style="margin-bottom:18px" role="tablist">
+          <button type="button" id="modeCustomer" class="active" onclick="setMode('customer')">Pelanggan</button>
+          <button type="button" id="modeStaff" onclick="setMode('staff')">Owner / Admin</button>
+        </div>
+
+        <div id="loginPanel">
+          <div id="customerPanel">
+            <h1 id="custHeading">Masuk pelanggan</h1>
+            <p id="custIntro">Gunakan nama lengkap dan nomor telepon yang sama dengan saat reservasi.</p>
+            <div class="tabs" style="margin-bottom:16px" role="tablist">
+              <button type="button" id="tabMasuk" class="active" onclick="setCustomerForm('masuk')">Masuk</button>
+              <button type="button" id="tabDaftar" onclick="setCustomerForm('daftar')">Daftar</button>
+            </div>
+            <form id="customerForm">
+              <div class="field">
+                <label for="custName">Nama lengkap</label>
+                <input type="text" id="custName" name="name" required autocomplete="name" placeholder="Nama lengkap" />
+              </div>
+              <div class="field">
+                <label for="custPhone">Nomor telepon</label>
+                <input type="tel" id="custPhone" name="phone" required autocomplete="tel" placeholder="08xx-xxxx-xxxx" />
+              </div>
+              <div id="registerExtra" style="display:none">
+                <div class="field">
+                  <label for="custEmail">Email (opsional)</label>
+                  <input type="email" id="custEmail" name="email" placeholder="nama@email.com" />
+                </div>
+                <div class="field">
+                  <label for="custAddress">Alamat (opsional)</label>
+                  <input type="text" id="custAddress" name="address" placeholder="Alamat lengkap" />
+                </div>
+              </div>
+              <button id="customerSubmit" class="btn btn-primary btn-block" type="submit">Masuk</button>
+            </form>
+          </div>
+
+          <div id="staffPanel" style="display:none">
+            <h1>Masuk staf</h1>
+            <p>Khusus Owner dan Admin bengkel.</p>
+            <form id="staffForm">
+              <div class="field">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" required autocomplete="username" placeholder="nama@email.com" />
+              </div>
+              <div class="field">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" required autocomplete="current-password" placeholder="Password Anda" />
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Masuk ke Sistem</button>
+            </form>
+          </div>
+
+          <div class="demo-box">
+            <p id="demoNote">Akun demo — klik untuk langsung masuk</p>
+            <div class="demo-btns">
+              <button type="button" onclick="demoLogin('owner@bengkel.id','owner123')">Owner</button>
+              <button type="button" onclick="demoLogin('admin@bengkel.id','admin123')">Admin</button>
+              <button type="button" id="demoCustomerBtn" onclick="demoCustomerLogin()">Customer</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="auth-foot"><a href="index.html">← Kembali ke beranda</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    Store.load();
+    const nextReservation = new URLSearchParams(location.search).get("next") === "reservasi";
+    let customerMode = "masuk";
+
+    function goApp() {
+      if (nextReservation) {
+        sessionStorage.setItem("crm_next_reservation", "1");
+        location.replace("app.html?next=reservasi#/reservations");
+      } else {
+        location.replace("app.html");
+      }
+    }
+    if (Store.currentUser()) {
+      goApp();
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("authError");
+      box.textContent = msg;
+      box.classList.add("show");
+    }
+    function clearError() {
+      document.getElementById("authError").classList.remove("show");
+    }
+
+    function setMode(mode) {
+      const isStaff = mode === "staff";
+      document.getElementById("customerPanel").style.display = isStaff ? "none" : "";
+      document.getElementById("staffPanel").style.display = isStaff ? "" : "none";
+      document.getElementById("modeCustomer").classList.toggle("active", !isStaff);
+      document.getElementById("modeStaff").classList.toggle("active", isStaff);
+      clearError();
+    }
+
+    function setCustomerForm(mode) {
+      customerMode = mode;
+      const daftar = mode === "daftar";
+      document.getElementById("tabMasuk").classList.toggle("active", !daftar);
+      document.getElementById("tabDaftar").classList.toggle("active", daftar);
+      document.getElementById("registerExtra").style.display = daftar ? "" : "none";
+      document.getElementById("customerSubmit").textContent = daftar ? "Daftar & Masuk" : "Masuk";
+      document.getElementById("custHeading").textContent = daftar ? "Daftar akun pelanggan" : "Masuk pelanggan";
+      document.getElementById("custIntro").textContent = daftar
+        ? "Daftarkan nama lengkap dan nomor telepon. Data ini dipakai pada form reservasi."
+        : "Gunakan nama lengkap dan nomor telepon yang sama dengan saat reservasi.";
+      clearError();
+    }
+
+    if (nextReservation) {
+      document.getElementById("custIntro").textContent = "Masuk dengan nama lengkap dan nomor telepon, lalu formulir reservasi akan terbuka otomatis.";
+      document.getElementById("demoNote").textContent = "Belum punya akun? Daftar dulu, atau klik Customer untuk mencoba.";
+      document.getElementById("demoCustomerBtn").textContent = "Customer (Reservasi)";
+    }
+
+    document.getElementById("customerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearError();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      let res;
+      if (customerMode === "daftar") {
+        res = Store.registerCustomer({
+          name: name,
+          phone: phone,
+          email: document.getElementById("custEmail").value.trim(),
+          address: document.getElementById("custAddress").value.trim()
+        });
+      } else {
+        res = Store.loginCustomer(name, phone);
+      }
+      if (res.ok) goApp();
+      else showError(res.message);
+    });
+
+    document.getElementById("staffForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearError();
+      const res = Store.login(document.getElementById("loginEmail").value, document.getElementById("loginPassword").value);
+      if (res.ok) goApp();
+      else showError(res.message);
+    });
+
+    function demoLogin(email, password) {
+      const res = Store.login(email, password);
+      if (res.ok) goApp();
+      else showError(res.message);
+    }
+
+    function demoCustomerLogin() {
+      const res = Store.loginCustomer("Aldo Pratama", "0812-3456-7890");
+      if (res.ok) goApp();
+      else showError(res.message);
+    }
+  </script>
+</body>
+</html>
